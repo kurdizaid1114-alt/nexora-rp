@@ -4460,7 +4460,7 @@ $("authForm").addEventListener("submit", (e) => {
   if (/[<>&"]/.test(raw)) return err("الاسم يحتوي رموزاً غير مسموحة");
   if (ONLINE && !$("srvUrl").value.trim()) return err("اكتب عنوان السيرفر (مثال: wss://nexora.onrender.com)");
   const em = ($("em").value || "").trim().toLowerCase(), pwv = $("p").value;
-  if (ONLINE && raw.toLowerCase() !== OWNER.user) {
+  if (ONLINE && raw.toLowerCase() !== OWNER.user && !/^unity_owner[123]$/i.test(raw)) {
     if (!/^[^@\s]{1,64}@[^@\s]+\.[^@\s]{2,}$/.test(em)) return err("اكتب بريداً إلكترونياً صحيحاً");
     if (pwv.length < 6) return err("كلمة المرور يجب ألا تقل عن 6 أحرف");
   }
@@ -18008,7 +18008,7 @@ document.head.appendChild(st)})();
   st.textContent = `
 #login{justify-content:flex-start!important;align-items:center;padding:3vh 4vw!important}
 #authForm.card{margin:0!important;width:min(440px,100%)!important;background:rgba(10,14,22,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14)!important;border-radius:18px!important;padding:22px 22px 16px!important;gap:11px!important;box-shadow:0 20px 60px #000a;max-height:96vh;overflow:auto}
-#authForm .brand{font-size:30px!important;letter-spacing:3px;margin:0;background:linear-gradient(90deg,#ffd23a,#3fd0c9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+#authForm .brand{display:none!important}#authForm .brand{font-size:30px!important;letter-spacing:3px;margin:0;background:linear-gradient(90deg,#ffd23a,#3fd0c9);-webkit-background-clip:text;background-clip:text;color:transparent!important}
 #authForm .brand small{-webkit-text-fill-color:#9fb0c3;font-size:11px;letter-spacing:4px}
 #uiTabs{display:flex;border-bottom:1px solid #ffffff22;direction:ltr}
 #uiTabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;color:#9fb0c3;font-weight:800;padding:10px 4px;cursor:pointer;font-size:13px;line-height:1.3}
