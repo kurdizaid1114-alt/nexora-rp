@@ -18137,6 +18137,39 @@ body:not(.uiCreate) #creator,body:not(.uiCreate) #langSw{display:none!important}
   };
 })();
 
+/* ===== p_ldai: صور AI في شاشة التحميل (تُولَّد وقت التشغيل، والخلفية الحالية احتياط) ===== */
+(function () {
+  const L = document.getElementById("loading"); if (!L) return;
+  const st = document.createElement("style");
+  st.textContent = `#ldAi{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#ldAi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;animation:ldZoom 12s ease-out forwards}
+#ldAi img.on{opacity:1}
+@keyframes ldZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+#ldAi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0005,#000c)}
+#loading>*:not(#ldAi){position:relative;z-index:1}`;
+  document.head.appendChild(st);
+  const box = document.createElement("div"); box.id = "ldAi"; L.insertBefore(box, L.firstChild);
+  const P = [
+    "cinematic Los Angeles skyline at golden sunset, palm trees, highway, realistic 3D game concept art, no text",
+    "police cars with flashing lights on a Los Angeles street at night, rain reflections, cinematic game art, no text",
+    "luxury sports car drifting on Sunset Boulevard Los Angeles at dusk, motion blur, game key art, no text",
+    "helicopter flying over downtown Los Angeles at blue hour, city lights, cinematic game art, no text",
+    "Venice Beach boardwalk Los Angeles sunset, roleplay city atmosphere, cinematic game art, no text",
+  ];
+  const seed = (Date.now() / 3600000) | 0; // يتغير كل ساعة
+  let i = 0, shown = 0;
+  P.forEach((p, k) => {
+    const im = new Image(); im.alt = "";
+    im.onload = () => { box.appendChild(im); shown++; if (shown === 1) im.classList.add("on"); };
+    im.onerror = () => {};
+    im.src = "https://image.pollinations.ai/prompt/" + encodeURIComponent(p) + "?width=1280&height=720&nologo=true&seed=" + (seed + k);
+  });
+  setInterval(() => {
+    const ims = box.querySelectorAll("img"); if (ims.length < 2) return;
+    ims[i % ims.length].classList.remove("on"); i++; ims[i % ims.length].classList.add("on");
+  }, 5000);
+})();
+
 const DATA_VER = "nexora-3"; // غيّر هذا الرقم لتصفير كل الحسابات والتقدم المحفوظة
 async function detectHost() {
   try { fetch(httpBase(DEFAULT_SERVER_URL) + "/health").catch(() => {}); } catch (e) {} // إيقاظ السيرفر المجاني
